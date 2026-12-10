@@ -7,7 +7,10 @@
 <style>
   :root {
     --bg: transparent;
-    --fg: #37352f;
+    --fg: #5a3d1e;
+    --gold: #c9973b;
+    --paper: #fbf3e2;
+    --paper2: #f1e2c0;
     --card-h: 260px;
     --gap: 16px;
     --radius: 18px;
@@ -15,7 +18,10 @@
     --btn-fg: #37352f;
   }
   :root[data-theme="dark"] {
-    --fg: #e6e6e6;
+    --fg: #f0dfb8;
+    --gold: #e0b45a;
+    --paper: #2b2233;
+    --paper2: #1d1726;
     --btn-bg: rgba(40,40,40,.85);
     --btn-fg: #f1f1f1;
   }
@@ -34,16 +40,33 @@
   .viewport::-webkit-scrollbar { display: none; }
   .viewport.dragging { cursor: grabbing; user-select: none; }
 
-  .track { display: flex; gap: var(--gap); width: max-content; padding: 8px 0 14px; }
+  .track { display: flex; gap: var(--gap); width: max-content; padding: 18px 0 24px; }
+
+  /* 魔法學園・畫框風格 */
+  .head { text-align: center; padding: 6px 12px 0; font-family: "Noto Serif TC", "Songti TC", "PMingLiU", serif; }
+  .head .orn { color: var(--gold); letter-spacing: .5em; font-size: 14px; animation: twinkle 3s ease-in-out infinite; }
+  .head h2 { margin: 4px 0 2px; font-size: 20px; letter-spacing: .25em; font-weight: 700; color: var(--fg); }
+  .head p { margin: 0; font-size: 13px; letter-spacing: .3em; color: var(--gold); }
+  @keyframes twinkle { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+
   .card {
-    flex: 0 0 auto; height: var(--card-h); width: calc(var(--card-h) * 1.4);
-    border-radius: var(--radius); overflow: hidden;
-    box-shadow: 0 6px 18px rgba(0,0,0,.14);
-    transition: transform .3s ease, box-shadow .3s ease;
-    background: #ddd;
+    position: relative; flex: 0 0 auto;
+    height: var(--card-h); width: calc(var(--card-h) * 1.4);
+    padding: 11px; border-radius: 14px;
+    background: linear-gradient(145deg, var(--paper), var(--paper2));
+    border: 1.5px solid var(--gold);
+    box-shadow: 0 8px 20px rgba(60,35,10,.22), inset 0 0 0 1px rgba(255,255,255,.35);
+    transition: transform .35s ease, box-shadow .35s ease;
   }
-  .card:hover { transform: translateY(-4px) scale(1.02); box-shadow: 0 12px 26px rgba(0,0,0,.22); }
-  .card img { width: 100%; height: 100%; object-fit: cover; display: block;
+  .card:nth-child(odd)  { transform: rotate(-1.2deg); }
+  .card:nth-child(even) { transform: rotate(1.2deg) translateY(4px); }
+  .card::after {               /* 內側金色細框 */
+    content: ""; position: absolute; inset: 5px; border-radius: 10px;
+    border: 1px solid var(--gold); opacity: .55; pointer-events: none;
+  }
+  .card:hover { transform: rotate(0) translateY(-6px) scale(1.03);
+    box-shadow: 0 16px 30px rgba(60,35,10,.32), 0 0 18px rgba(224,180,90,.45); }
+  .card img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 8px;
     -webkit-user-drag: none; user-select: none; pointer-events: none; }
 
   .nav {
@@ -82,6 +105,11 @@
 <body>
 
 <div class="wrap" id="wrap">
+  <header class="head" id="head">
+    <div class="orn">⊱ ✦ ⁜ ✦ ⊰</div>
+    <h2 id="ttl">魔法學園 RP</h2>
+    <p id="sub">但丁 × 伊莉亞</p>
+  </header>
   <button class="nav prev" id="prev" aria-label="上一張">‹</button>
   <div class="viewport" id="viewport"><div class="track" id="track"></div></div>
   <button class="nav next" id="next" aria-label="下一張">›</button>
@@ -101,14 +129,7 @@
 <script>
 /* ============ 在這裡新增 / 修改圖片 ============ */
 const IMAGES = [
-  "https://picsum.photos/id/1015/900/640",
-  "https://picsum.photos/id/1018/900/640",
-  "https://picsum.photos/id/1025/900/640",
-  "https://picsum.photos/id/1039/900/640",
-  "https://picsum.photos/id/1043/900/640",
-  "https://picsum.photos/id/1056/900/640",
-  "https://picsum.photos/id/1069/900/640",
-  "https://picsum.photos/id/1074/900/640"
+  "https://cdn.phototourl.com/anon/2026-12-10-f3a95378-d179-4e22-8703-46b55465ee16.png"
 ];
 /* ============ 預設設定（也可用網址參數覆蓋） ============ */
 const DEFAULTS = { speed: 0.6, height: 260, gap: 16, theme: "auto" };
@@ -126,6 +147,11 @@ if (q.get("speed") === "0") cfg.speed = 0;
 let imgs = q.get("images")
   ? q.get("images").split(",").map(s => decodeURIComponent(s.trim())).filter(Boolean)
   : IMAGES;
+
+/* 標題可用網址參數改：?title=xxx&sub=xxx ；?title= 留空則隱藏標題 */
+if (q.has("title")) document.getElementById("ttl").textContent = q.get("title");
+if (q.has("sub"))   document.getElementById("sub").textContent = q.get("sub");
+if (q.get("title") === "" && q.get("sub") === "") document.getElementById("head").style.display = "none";
 
 const root = document.documentElement;
 root.style.setProperty("--card-h", cfg.height + "px");
