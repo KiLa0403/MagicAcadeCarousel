@@ -1,0 +1,337 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>請記得我 閱讀頁</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="小說《在漫長的歲月裡，請記得我》的閱讀頁，魔法學園畢業紀念冊風格。分七章與後記（紀念冊留言與信）翻頁閱讀，可調整字級，淺色為羊皮紙與金邊，深色為深紫夜色。適合嵌入 Notion。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Noto+Serif+TC:wght@400;600&display=swap">
+<style>
+/* Layout: a single parchment page, one chapter at a time, chapter tabs on top, prev/next at the foot */
+:root{
+  --bg:#efe3c8;
+  --paper:#faf3e0;
+  --ink:#3d2b1f;
+  --ink-soft:#7a6450;
+  --gold:#b8892f;
+  --gold-soft:#d9bd7a;
+  --veil:#f2e6c9;
+  --font-display:"Cormorant Garamond","Noto Serif TC",serif;
+  --font-body:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --size:1.0625rem;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#17112b;--paper:#211a3b;--ink:#ece3cf;--ink-soft:#a99fc2;--gold:#e2bd6b;--gold-soft:#8a7240;--veil:#2a2147;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#17112b;--paper:#211a3b;--ink:#ece3cf;--ink-soft:#a99fc2;--gold:#e2bd6b;--gold-soft:#8a7240;--veil:#2a2147;color-scheme:dark}
+
+*{box-sizing:border-box}
+body{
+  background:var(--bg);color:var(--ink);font-family:var(--font-body);
+  padding-block:1.25rem 2rem;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  line-height:1.9;
+}
+.book{max-width:44rem;margin:0 auto;display:flex;flex-direction:column;gap:1rem;min-width:0}
+
+header{text-align:center;padding-block:.5rem}
+.orn{font-family:var(--font-display);color:var(--gold);letter-spacing:.4em;font-size:1rem;animation:glint 4s ease-in-out infinite}
+@keyframes glint{50%{opacity:.55}}
+h1{margin:.4rem 0 .2rem;font-size:clamp(1.5rem,5vw,2.1rem);font-weight:600;letter-spacing:.12em;text-wrap:balance;line-height:1.4}
+.byline{margin:0;color:var(--ink-soft);font-size:.9rem;letter-spacing:.15em}
+
+nav.tabs{display:flex;gap:.5rem;overflow-x:auto;padding-block:.25rem;scrollbar-width:thin}
+nav.tabs button{
+  flex:0 0 auto;font:inherit;font-size:.82rem;letter-spacing:.08em;color:var(--ink-soft);
+  background:transparent;border:1px solid var(--gold-soft);border-radius:2px;padding:.35rem .8rem;cursor:pointer;line-height:1.4}
+nav.tabs button:hover{color:var(--ink);border-color:var(--gold)}
+nav.tabs button[aria-current="true"]{background:var(--gold);border-color:var(--gold);color:var(--paper)}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.page{
+  background:var(--paper);min-width:0;
+  border:2px solid var(--gold);outline:1px solid var(--gold-soft);outline-offset:-8px;
+  box-shadow:0 .6rem 1.6rem rgba(60,35,10,.16);
+  padding:clamp(1.6rem,5vw,2.8rem) clamp(1.3rem,5vw,3rem);
+}
+.chap-no{font-family:var(--font-display);color:var(--gold);letter-spacing:.35em;font-size:.85rem;text-align:center;margin:0}
+h2{margin:.2rem 0 1.4rem;text-align:center;font-size:clamp(1.25rem,4vw,1.6rem);font-weight:600;letter-spacing:.1em;text-wrap:balance;line-height:1.5}
+.page p{margin:0 0 1.15em;font-size:var(--size);text-wrap:pretty}
+.page p.say{padding-left:1em;text-indent:-.4em;color:var(--ink)}
+.page p.say::first-letter{color:var(--gold)}
+.page p.sp{margin-top:2.2em}
+.scene{text-align:center;color:var(--ink-soft);font-size:.9rem!important;letter-spacing:.1em;border-bottom:1px solid var(--gold-soft);padding-bottom:.9rem;margin-bottom:1.6rem!important}
+hr.div{border:0;text-align:center;margin:1.6rem 0;color:var(--gold);height:auto}
+hr.div::before{content:"⊱ ✦ ⁜ ✦ ⊰";font-family:var(--font-display);letter-spacing:.3em}
+.speech{border-left:2px solid var(--gold-soft);padding-left:1.1rem;margin:0 0 1.15em;color:var(--ink)}
+.speech p{margin:0 0 .9em}
+.end{text-align:center;font-family:var(--font-display);letter-spacing:.5em;color:var(--gold);margin:2rem 0 1.2rem!important}
+.card{background:var(--veil);border:1px solid var(--gold-soft);outline:1px solid var(--gold-soft);outline-offset:-6px;padding:1.6rem 1.5rem;margin:1.4rem 0}
+.card .lab{font-size:.78rem;letter-spacing:.2em;color:var(--ink-soft);text-align:center;margin:0 0 1rem!important}
+.card p{margin:0 0 .6em!important}
+.card .sig{text-align:right;color:var(--gold);margin-top:.9rem!important}
+.letter{font-style:normal}
+.page p.coda{text-align:center;color:var(--gold);letter-spacing:.12em;line-height:2.2;margin:0}
+.letter p.gap{margin-top:1.4em!important}
+
+.foot{display:flex;justify-content:space-between;align-items:center;gap:.75rem}
+.foot button{font:inherit;font-size:.9rem;letter-spacing:.08em;color:var(--ink);background:transparent;border:1px solid var(--gold);padding:.45rem 1rem;cursor:pointer;line-height:1.4}
+.foot button:hover:not(:disabled){background:var(--gold);color:var(--paper)}
+.foot button:disabled{opacity:.35;cursor:default}
+.size{display:flex;gap:.4rem}
+.size button{padding:.45rem .65rem}
+.page>*{animation:rise .5s ease both}
+@keyframes rise{from{opacity:.0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.orn,.page>*{animation:none}}
+</style>
+
+<div class="book">
+  <header>
+    <div class="orn">⊱ ✦ ⁜ ✦ ⊰</div>
+    <h1>在漫長的歲月裡，請記得我</h1>
+    <p class="byline">伊莉亞・凡恩 × 但丁・威廉・克萊斯特</p>
+  </header>
+  <nav class="tabs" id="tabs" aria-label="章節"></nav>
+  <main class="page" id="page" aria-live="polite"></main>
+  <div class="foot">
+    <button id="prev" type="button">← 上一章</button>
+    <div class="size" role="group" aria-label="字級">
+      <button id="smaller" type="button" aria-label="縮小字級">A−</button>
+      <button id="larger" type="button" aria-label="放大字級">A+</button>
+    </div>
+    <button id="next" type="button">下一章 →</button>
+  </div>
+</div>
+
+<template id="c1"><p class="chap-no">CHAPTER I</p><h2>我們好像總是在一起</h2>
+<p>最初的時候，伊莉亞並沒有想過，自己會和但丁變得這麼熟悉。</p>
+<p>或許是因為同屬老虎學院，或許是因為課堂上的幾次偶然，又或許只是某次恰巧同個小組，從一個無關緊要的話題開始。</p>
+<p>他們逐漸有了共同的話題。</p>
+<p>從課堂上的魔藥配方、教授今天又出了什麼難題，到校園裡最近發生的趣事；從一起在圖書館尋找資料，到下課後漫無目的地在校園裡閒晃。</p>
+<p>有時候伊莉亞會擔心考試不不及格，有時候但丁會偷偷放空沒在聽課。</p>
+<p>他們一起吃飯，一起上課，一起討論那些只有彼此才知道的小事。</p>
+<p>久而久之，身邊的人似乎也習慣了他們總是出現在一起。</p>
+<p>「你們兩個是在約會嗎？」</p>
+<p>最初聽見這種問題時，兩個人幾乎是異口同聲地否認。</p>
+<p>「才沒有！」</p>
+<p>「想太多了吧。」</p>
+<p>但不知道從什麼時候開始，但丁似乎不再那麼認真地解釋了。</p>
+<p>「對啊，我們在約會，你打擾到我們了。」</p>
+<p>他總能用一副若無其事的語氣說出這種話，然後欣賞伊莉亞一瞬間不知道該如何反應的表情。</p>
+<p>「……你不要亂講！」</p>
+<p>而他只會笑得更加開心。</p>
+<p>這樣的玩笑漸漸成了兩人之間的日常。</p>
+<p>伊莉亞分不清，但丁究竟只是喜歡捉弄自己，還是他真的不介意別人這麼想。</p>
+<p>但她也沒有特別追問。</p>
+<p>畢竟，現在這樣就很好了。</p>
+</template>
+
+<template id="c2"><p class="chap-no">CHAPTER II</p><h2>那些不經意的在意</h2>
+<p>但丁並不是一個總會把關心掛在嘴邊的人。</p>
+<p>至少在伊莉亞的印象裡，他更習慣用玩笑帶過那些情緒。</p>
+<p>直到某次課堂外的意外。</p>
+<p>伊莉亞受了傷。</p>
+<p>傷勢並不算嚴重，甚至她自己都覺得只是小事，簡單處理一下就能繼續做自己的事情。</p>
+<p>但丁卻不像平常那樣輕鬆。</p>
+<p>他先是確認傷口，接著詢問發生了什麼事，語氣裡少了平日的戲謔。</p>
+<p>「這叫沒事？」</p>
+<p>「真的沒有很嚴重啦。」</p>
+<p>「妳每次都這樣說。」</p>
+<p>伊莉亞看著他，突然覺得有些好笑。</p>
+<p>「你很擔心我嗎？」</p>
+<p>但丁停頓了一下。</p>
+<p>「不然呢？難道我要在這裡替妳歡呼嗎？」</p>
+<p>他依舊是那副不太正經的樣子。</p>
+<p>可伊莉亞知道，他是真的在意。</p>
+<p>還有一些時候，當她和其他人聊得很開心，或是有其他同學邀請她一起行動時，但丁偶爾也會出現一些和平常不太一樣的反應。</p>
+<p>他不一定會阻止，也不一定會說什麼。</p>
+<p>但偶爾的一句話、一個眼神，總讓伊莉亞覺得，他似乎比自己想像中還要在意。</p>
+<p>這些細節一點一點累積。</p>
+<p>讓原本只是熟悉的同伴，漸漸變成了無法輕易被其他人取代的存在。</p>
+<p>只是伊莉亞始終沒有把那些感受說出口。</p>
+<p>因為她心裡一直有一件事。</p>
+<p>一件但丁或許從來沒有放在心上，而她卻始終無法忽視的事。</p>
+</template>
+
+<template id="c3"><p class="chap-no">CHAPTER III</p><h2>漫長的生命與短暫的相遇</h2>
+<p>伊莉亞是人族。</p>
+<p>但丁則是半人半魔。</p>
+<p>兩人的生命，從一開始就不在同一個尺度上。</p>
+<p>但丁擁有漫長得難以想像的壽命。</p>
+<p>或許當伊莉亞已經走過自己的一生，但丁仍然會繼續生活，繼續認識新的人，繼續經歷往後的歲月。</p>
+<p>這並不是什麼秘密。</p>
+<p>只是每當伊莉亞想到這件事，心裡總會有些說不清的感覺。</p>
+<p>她偶爾會想：</p>
+<p>對但丁而言，自己究竟會是什麼樣的存在？</p>
+<p>是某個曾經一起上課的同學？</p>
+<p>是某段校園生活裡要好的朋友？</p>
+<p>又或者，是某個在人生漫長旅途中，偶然遇見的人類女孩。</p>
+<p>她甚至會想像，自己對但丁而言，或許就像人類養了一隻小貓，或是倉鼠。</p>
+<p>他會陪伴牠、照顧牠，因為牠的受傷而擔心，因為牠的存在而感到開心。</p>
+<p>可生命終究很短。</p>
+<p>等到某一天，牠離開了，但丁仍然會繼續生活。</p>
+<p>他或許會記得牠，偶爾想起牠曾經做過的那些可愛事情。</p>
+<p>但那終究只是他漫長生命裡的一小段回憶。</p>
+<p>伊莉亞並不覺得這樣的想法有什麼不對。</p>
+<p>她甚至覺得，這是很自然的事情。</p>
+<p>只是偶爾，她會忍不住想：</p>
+<p>如果自己真的成為但丁生命中很重要的人，那麼當自己不在了以後，他會不會難過？</p>
+<p>如果他真的很珍惜自己，那麼自己是不是反而會成為他往後歲月裡，一段無法避免的遺憾？</p>
+<p>她不知道。</p>
+<p>所以她選擇不去問。</p>
+<p>至少在還能一起上課、一起吃飯、一起說笑的時候，她不想讓這些事情影響兩人之間的相處。</p>
+<p>她很珍惜現在。</p>
+<p>也正因為珍惜，才更害怕有一天，自己會變成對方記憶裡一個逐漸模糊的名字。</p>
+</template>
+
+<template id="c4"><p class="chap-no">CHAPTER IV</p><h2>故事還沒結束</h2>
+<p>畢業典禮即將到來。</p>
+<p>校園裡開始有了些不同的氣氛。</p>
+<p>大家忙著整理課堂筆記、拍照、互相留下紀念，也有人開始討論離開學院後的生活。</p>
+<p>伊莉亞也一樣。</p>
+<p>只是她偶爾會看著身邊的但丁，想著這樣的日子是不是也快要告一段落了。</p>
+<p>曾經每天都能見到的人，往後或許不再有理所當然的相處時間。</p>
+<p>不會再有一起趕往教室的早晨，也不會再有下課後隨口約好的閒晃。</p>
+<p>當然，她知道畢業不代表兩人就此分開。</p>
+<p>但她也明白，有些關係總是在生活改變之後，慢慢地走向不同的方向。</p>
+<p>她不想讓自己和但丁之間也變成那樣。</p>
+<p>於是，在畢業典禮結束後，她主動約了但丁。</p>
+<p>沒有其他同學，沒有課堂上的喧鬧，也沒有平常那些可以用來掩飾情緒的玩笑。</p>
+<p>只是兩個人。</p>
+<p>她想好好地說一次。</p>
+<p>那些一直沒有說出口的話。</p>
+</template>
+
+<template id="c5"><p class="chap-no">CHAPTER V</p><h2>畢業典禮後的邀約</h2>
+<p class="scene">場景：畢業典禮結束後，學院附近一處安靜的庭院</p>
+<p>午後的陽光落在庭院裡。</p>
+<p>遠處還能聽見其他學生的歡笑聲，偶爾有人經過，手裡拿著剛剛拍好的合照。</p>
+<p>伊莉亞比約定的時間早到了些。</p>
+<p>她坐在熟悉的長椅上，手裡拿著一份畢業紀念冊，翻了幾頁，卻沒有真正看進去。</p>
+<p>直到熟悉的腳步聲靠近。</p>
+<p>「怎麼了？難得特別約我出來。」</p>
+<p>但丁一如往常地開口。</p>
+<p>「想我了嗎？」</p>
+<p>他大概還是習慣用這樣的方式開場。</p>
+<p>伊莉亞笑了笑。</p>
+<p>「認真一點！」</p>
+<p>「我很認真啊。」</p>
+<p>她看著他，沒有像平常一樣立刻反駁。</p>
+<p>只是拍了拍身旁的位置。</p>
+<p>「坐一下吧，我有些話想跟你說。」</p>
+<p>但丁似乎察覺到她和平常有些不同。</p>
+<p>他沒有繼續開玩笑，只是在她身旁坐了下來。</p>
+<p>短暫的沉默後，伊莉亞終於開口。</p>
+</template>
+
+<template id="c6"><p class="chap-no">CHAPTER VI</p><h2>伊莉亞的話</h2>
+<div class="speech">
+<p>其實，我有時候會覺得，我們兩個還滿奇妙的。<br>從一開始超級不熟，後來不知道什麼時候開始，做什麼事情好像都會有彼此的存在。<br>一起上課、一起吃飯、一起閒晃，還有那些所有一起吃瓜。<br>有時候會覺得，只要轉過頭，就能看見你在旁邊。</p>
+<p>以前別人問我們是不是在一起的時候，我們都會很認真地否認。<br>但後來你好像越來越喜歡拿這件事開玩笑了。<br>雖然每次都很想吐槽你，但其實……我並不討厭。<br>我很喜歡我們現在的相處方式。</p>
+<p>只是，有件事情我一直放在心裡。<br>你知道的，我只是一個一般的人類，而你不是。<br>你的生命比我長得多，長到我甚至沒有辦法想像，那究竟是多麼漫長的一段時間。<br>有時候我會想，對你來說，我可能只是生命裡很短暫的一段陪伴。</p>
+<p>就像一個人養了一個寵物。<br>那個人可能會很喜歡牠、照顧牠，也會因為牠受傷而擔心。<br>但牠的生命終究很短。<br>或許在你的生命裡，我也只是這樣的一個存在。<br>可能哪一天，我就會從你的生活裡離開，而你還是會繼續往前走，遇見其他人，認識新的朋友，經歷更多事情。</p>
+<p>我知道這樣想好像有點奇怪。<br>畢竟我們現在都還好好的，也沒有真的發生什麼事情。<br>但我偶爾就是會忍不住去想。</p>
+<p>我不知道自己能陪你多久，也不知道等到很多很多年以後，你還會不會記得現在的這些事情。<br>會不會記得有一個叫伊莉亞的女孩，曾經跟你一起上課、一起胡鬧，還有很多很多平凡得不能再平凡的日子。<br>我不是希望你因為這些事情感到難過，也不是想要你答應我什麼。</p>
+<p>只是……<br>我真的很珍惜你。<br>所以不想因為害怕未來會有分別，就連現在的這些時間都不敢好好珍惜。</p>
+<p>畢業之後，我們的生活或許會有變化。<br>但我還是希望，以後也能繼續和你一起做很多事情。<br>如果可以的話，我希望可以不要只是畢業後偶爾才會聯絡的朋友。</p>
+<p>我希望在你的生命裡，我能是一個稍微特別一點的存在。<br>至少在往後某一天，你想起這段日子的時候，會覺得……<br>啊，曾經有這麼一個人，陪我度過了一段很好的時光。<br>而我也會一直記得你。</p>
+</div>
+</template>
+
+<template id="c7"><p class="chap-no">CHAPTER VII</p><h2>但丁的回答</h2>
+<p>但丁聽完後，沒有馬上回答。</p>
+<p>他只是看著伊莉亞，似乎花了一點時間，才真正理解她剛才說的那些話。</p>
+<p>過了一會兒，他才開口。</p>
+<p>「……妳原來一直在想這些事情？」</p>
+<p>伊莉亞有些不好意思地笑了笑。</p>
+<p>「嗯，有時候而已。」</p>
+<p>但丁看著她，輕輕嘆了口氣。</p>
+<p>「妳是不是把自己的份量想得太輕了？」</p>
+<p>他稍微停頓了一下。</p>
+<p>「我確實比妳能活得久，也確實會看見很多妳可能看不見的事情。」</p>
+<p>「但那又怎麼樣？」</p>
+<p>「難道因為我還有很多時間，就代表現在遇見的人都不重要嗎？」</p>
+<p>他轉過頭，語氣比平常認真了些。</p>
+<p>「妳說得好像，因為妳的生命比較短，所以妳就只能是我生命裡的一小段。」</p>
+<p>「可是，妳有沒有想過，對我來說，這段時間本來就很重要？」</p>
+<p>「我記得妳在課堂上做的那些蠢事，也記得妳每次遇到事情時的反應，還有妳那些明明很在意，卻又假裝沒事的表情。」</p>
+<p>「這些事情不是因為妳能陪我多久，才決定值不值得被記住的。」</p>
+<p>他笑了一下。</p>
+<p>「而且，妳是不是忘了，妳還沒實現我的生日願望券？」</p>
+<p>伊莉亞忍不住笑出來。</p>
+<p>但丁又接著說：</p>
+<p>「如果妳擔心以後我會忘記妳，那妳大可以繼續待在我身邊，讓我有更多事情可以記得。」</p>
+<p>「至於以後會怎麼樣……」</p>
+<p>他稍微靠近了一些。</p>
+<p>「我不打算現在就替那麼久以後的事情下結論。」</p>
+<p>「但至少現在，我很清楚自己想和誰待在一起。」</p>
+<p>他看著伊莉亞。</p>
+<p>「妳呢？會跟我一起繼續探險這個世界嗎？」</p>
+<p class="end">END</p>
+</template>
+
+<template id="c8"><p class="chap-no">EPILOGUE</p><h2>留言與信</h2>
+<div class="card">
+  <p class="lab">魔法學園畢業紀念冊</p>
+  <p>To 但丁</p>
+  <p>「你有很長很長的時間，而我只有有限的我的一生。<br>我不知道自己能在你的故事裡停留多久。<br>但如果可以，我希望在你漫長的歲月裡，<br>即使只是很小的一頁，也能被你好好地記得。<br>而在我的一生裡，你會是我非常、非常珍惜的那個人。」</p>
+  <p class="sig">伊莉亞 留</p>
+</div>
+<hr class="div">
+<p style="text-align:center;color:var(--ink-soft)">很久很久之後，<br>但丁的身上，仍帶著一封信。<br>信裡面是這樣寫的：</p>
+<div class="card letter">
+  <p>相遇是很奇妙的魔法，而能與你相識，是我人生中最美好的一次魔法。<br>希望我們都能帶著這段回憶，繼續書寫屬於自己的故事。<br>往後的日子裡，仍有許多值得期待的風景等著你。<br>願你永遠有勇氣探索未知，也永遠有人陪你分享沿途風景。<br>祝你永遠保有對未知的好奇，以及探索世界的勇氣。</p>
+</div>
+<hr class="div">
+<p class="coda">有些人不一定能陪你走過漫長的一生，<br>卻能讓你在往後漫長的一生裡，<br>始終記得曾經遇見她，是一件多麼美好的事。</p>
+</template>
+
+<script>
+(function(){
+  var titles=["我們好像總是在一起","那些不經意的在意","漫長的生命與短暫的相遇","故事還沒結束","畢業典禮後的邀約","伊莉亞的話","但丁的回答","留言與信"];
+  var rn=["第一章","第二章","第三章","第四章","第五章","第六章","第七章","後記"];
+  var cur=0,scale=1;
+  var tabs=document.getElementById("tabs"),page=document.getElementById("page");
+  var prev=document.getElementById("prev"),next=document.getElementById("next");
+
+  titles.forEach(function(t,i){
+    var b=document.createElement("button");
+    b.type="button";b.textContent=rn[i]+"｜"+t;
+    b.addEventListener("click",function(){go(i,true)});
+    tabs.appendChild(b);
+  });
+
+  function sizeSet(){document.documentElement.style.setProperty("--size",(1.0625*scale)+"rem")}
+  function saveSize(){try{localStorage.setItem("novel-scale",String(scale))}catch(e){}}
+  try{var s=parseFloat(localStorage.getItem("novel-scale"));if(s>=.85&&s<=1.5)scale=s}catch(e){}
+  sizeSet();
+
+  function go(i,push){
+    cur=Math.max(0,Math.min(titles.length-1,i));
+    page.innerHTML="";
+    page.appendChild(document.getElementById("c"+(cur+1)).content.cloneNode(true));
+    page.querySelectorAll("p").forEach(function(p){
+      if(p.textContent.charAt(0)==="「")p.classList.add("say");
+    });
+    Array.prototype.forEach.call(tabs.children,function(b,k){
+      if(k===cur){b.setAttribute("aria-current","true");b.scrollIntoView({block:"nearest",inline:"center"})}
+      else b.removeAttribute("aria-current");
+    });
+    prev.disabled=cur===0;next.disabled=cur===titles.length-1;
+    if(push&&location.hash!=="#c"+(cur+1))location.hash="c"+(cur+1);
+    if(push)window.scrollTo({top:0,behavior:"smooth"});
+  }
+  function fromHash(){var m=/^#c([1-8])$/.exec(location.hash);go(m?+m[1]-1:0,false)}
+
+  prev.addEventListener("click",function(){go(cur-1,true)});
+  next.addEventListener("click",function(){go(cur+1,true)});
+  document.getElementById("smaller").addEventListener("click",function(){scale=Math.max(.85,scale-.1);sizeSet();saveSize()});
+  document.getElementById("larger").addEventListener("click",function(){scale=Math.min(1.5,scale+.1);sizeSet();saveSize()});
+  document.addEventListener("keydown",function(e){
+    if(e.key==="ArrowLeft")go(cur-1,true);
+    if(e.key==="ArrowRight")go(cur+1,true);
+  });
+  window.addEventListener("hashchange",fromHash);
+  fromHash();
+})();
+</script>
+
+</body></html>
